@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="fav.png" type="image/x-icon">
+  <title>AURUM — Curated Luxury Store</title>
+
+  <!-- =============================================
+       FONTS — Playfair Display (display) + DM Sans (body)
+  ================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =============================================
+       TAILWIND CDN — for utility classes & responsive grid
+  ================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Extend Tailwind with our custom design tokens */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:    '#C9A84C',
+            'gold-light': '#E8C96A',
+            ink:     '#0D0D0D',
+            'ink-soft': '#1A1A1A',
+            cream:   '#F5F0E8',
+            'cream-dim': '#D9D4CC',
+            muted:   '#6B6560',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR — Fixed, transparent → frosted on scroll
+  =================================================== -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="logo tracking-widest">AURUM</a>
+
+      <!-- Desktop links (hidden on mobile) -->
+      <ul class="hidden md:flex items-center gap-10 list-none" role="list">
+        <li><a href="#products" class="nav-link">Collection</a></li>
+        <li><a href="#features"  class="nav-link">Services</a></li>
+        <li><a href="#newsletter" class="nav-link">Journal</a></li>
+        <li><a href="#footer"    class="nav-link">About</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-5">
+        <a href="#" class="nav-link">Cart (0)</a>
+        <a href="#" class="btn-nav">Sign In</a>
+      </div>
+
+      <!-- Mobile hamburger (visible on small screens) -->
+      <button class="hamburger md:hidden" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile drawer menu -->
+    <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <a href="#products">Collection</a>
+      <a href="#features">Services</a>
+      <a href="#newsletter">Journal</a>
+      <a href="#footer">About</a>
+      <a href="#" class="btn-nav self-start">Sign In</a>
+    </div>
+  </nav>
+
+
+  <!-- ================================================
+       HERO SECTION
+  =================================================== -->
+  <section id="hero" aria-labelledby="hero-heading">
+
+    <!-- Decorative ring (top-left) -->
+    <div class="absolute top-24 left-0 w-64 h-64 rounded-full border border-gold/5 -translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: copy -->
+        <div>
+          <p class="hero-tag fade-up">New Collection 2025</p>
+
+          <h1 id="hero-heading" class="hero-title text-5xl sm:text-6xl xl:text-7xl mt-6 mb-6 fade-up delay-1">
+            Crafted<br />for the<br /><span class="accent">Discerning</span>
+          </h1>
+
+          <p class="hero-sub fade-up delay-2">
+            Curated objects of enduring beauty. Each piece selected for exceptional
+            craftsmanship, thoughtful provenance, and timeless character.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-5 mt-10 fade-up delay-3">
+            <a href="#products" class="btn-primary">
+              Explore Collection
+              <!-- Arrow icon -->
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a href="#features" class="btn-secondary">
+              Our Promise
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-4 mt-12 fade-up delay-4">
+            <div class="stat-badge">
+              <div class="num">4.2k+</div>
+              <div class="label">Happy Clients</div>
+            </div>
+            <div class="stat-badge">
+              <div class="num">320+</div>
+              <div class="label">Curated Items</div>
+            </div>
+            <div class="stat-badge">
+              <div class="num">18</div>
+              <div class="label">Countries Served</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: decorative image mosaic -->
+        <div class="hidden lg:grid grid-cols-2 gap-3 relative fade-up delay-2" aria-hidden="true">
+          <!-- Mosaic image 1 -->
+          <div class="rounded overflow-hidden aspect-[4/5] col-span-1">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80"
+                 alt="Luxury product" class="w-full h-full object-cover brightness-75 saturate-50" loading="lazy" />
+          </div>
+          <!-- Mosaic image 2 (offset) -->
+          <div class="rounded overflow-hidden aspect-[4/5] col-span-1 mt-8">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+                 alt="Luxury watch" class="w-full h-full object-cover brightness-75 saturate-50" loading="lazy" />
+          </div>
+          <!-- Gold line accent -->
+          <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-gold/40 to-transparent"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       MARQUEE TICKER STRIP
+  =================================================== -->
+  <div class="overflow-hidden py-3 border-y border-white/5" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- Duplicated for seamless loop -->
+      <template id="ticker-tpl">
+        <span class="ticker-item">Free Shipping Worldwide <span>✦</span></span>
+        <span class="ticker-item">Handpicked Artisan Goods <span>✦</span></span>
+        <span class="ticker-item">30-Day Returns <span>✦</span></span>
+        <span class="ticker-item">Authenticity Guaranteed <span>✦</span></span>
+        <span class="ticker-item">Members Save 15% <span>✦</span></span>
+        <span class="ticker-item">New Arrivals Every Friday <span>✦</span></span>
+      </template>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       PRODUCTS SECTION
+  =================================================== -->
+  <section id="products" class="max-w-7xl mx-auto px-5 sm:px-8 py-24" aria-labelledby="products-heading">
+
+    <!-- Section header -->
+    <div class="text-center mb-14 reveal">
+      <p class="section-eyebrow mb-3">The Edit</p>
+      <h2 id="products-heading" class="section-title text-4xl sm:text-5xl mb-4">
+        Featured Collection
+      </h2>
+      <div class="gold-divider mt-5"></div>
+      <p class="text-muted mt-6 text-sm max-w-xl mx-auto leading-relaxed">
+        A curated selection of exceptional objects. Each with its own story,
+        all sharing an unwavering standard of quality.
+      </p>
+    </div>
+
+    <!-- Filter pills (decorative / non-functional UI detail) -->
+    <div class="flex flex-wrap justify-center gap-2 mb-12 reveal reveal-delay-1">
+      <button class="filter-pill active" style="background:var(--gold);color:var(--ink);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;font-weight:500;">All</button>
+      <button class="filter-pill" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:#6b6560;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#6b6560'">Accessories</button>
+      <button class="filter-pill" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:#6b6560;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#6b6560'">Timepieces</button>
+      <button class="filter-pill" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:#6b6560;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#6b6560'">Fragrance</button>
+      <button class="filter-pill" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:#6b6560;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#6b6560'">Home</button>
+    </div>
+
+    <!-- Product grid — responsive: 1 → 2 → 4 columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- ── CARD 1: Heritage Watch ── -->
+      <article class="product-card reveal reveal-delay-1" aria-label="Heritage Timepiece">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80"
+            alt="Heritage Timepiece — gold-case wristwatch on dark marble"
+            loading="lazy"
+          />
+          <span class="card-badge">Best Seller</span>
+          <button class="card-wish" aria-label="Add to wishlist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#c9a84c"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Timepieces</p>
+          <h3 class="card-name">Heritage Automatic</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(128)</span>
+          </div>
+          <p class="card-desc">Swiss-movement automatic with sapphire crystal and genuine alligator strap.</p>
+          <div class="card-footer">
+            <div class="card-price">
+              <span class="old">$420</span>$349
+            </div>
+            <a href="#" class="btn-shop">Shop Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── CARD 2: Leather Tote ── -->
+      <article class="product-card reveal reveal-delay-2" aria-label="Artisan Leather Tote">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80"
+            alt="Artisan leather tote bag in cognac brown"
+            loading="lazy"
+          />
+          <span class="card-badge" style="background:#1A1A1A;color:#C9A84C;border:1px solid rgba(201,168,76,0.3);">New</span>
+          <button class="card-wish" aria-label="Add to wishlist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#c9a84c"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Accessories</p>
+          <h3 class="card-name">Artisan Leather Tote</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(84)</span>
+          </div>
+          <p class="card-desc">Full-grain vegetable-tanned leather, hand-stitched in Florence. Improves with age.</p>
+          <div class="card-footer">
+            <div class="card-price">$289</div>
+            <a href="#" class="btn-shop">Shop Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── CARD 3: Noir Fragrance ── -->
+      <article class="product-card reveal reveal-delay-3" aria-label="Noir Absolut Fragrance">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=500&q=80"
+            alt="Dark glass perfume bottle with stopper"
+            loading="lazy"
+          />
+          <button class="card-wish" aria-label="Add to wishlist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#c9a84c"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Fragrance</p>
+          <h3 class="card-name">Noir Absolut EDP</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(203)</span>
+          </div>
+          <p class="card-desc">Oud, amber, and dark rose. A signature scent for those who leave a mark.</p>
+          <div class="card-footer">
+            <div class="card-price">
+              <span class="old">$195</span>$165
+            </div>
+            <a href="#" class="btn-shop">Shop Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── CARD 4: Silk Throw ── -->
+      <article class="product-card reveal reveal-delay-4" aria-label="Cashmere Silk Throw">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80"
+            alt="Soft cream cashmere throw draped over a sofa"
+            loading="lazy"
+          />
+          <span class="card-badge">Limited</span>
+          <button class="card-wish" aria-label="Add to wishlist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#c9a84c"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Home</p>
+          <h3 class="card-name">Cashmere Silk Throw</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(57)</span>
+          </div>
+          <p class="card-desc">Ultra-fine Mongolian cashmere woven with silk. Exceptionally soft, heirloom quality.</p>
+          <div class="card-footer">
+            <div class="card-price">$395</div>
+            <a href="#" class="btn-shop">Shop Now</a>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /grid -->
+
+    <!-- View all CTA -->
+    <div class="text-center mt-14 reveal">
+      <a href="#" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.5rem;">
+        View Full Collection
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================
+       FEATURES / PROMISE STRIP
+  =================================================== -->
+  <section id="features" class="border-y border-white/5" aria-labelledby="features-heading">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+
+      <p class="section-eyebrow text-center mb-10 reveal">Our Promise</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Feature 1 -->
+        <div class="flex gap-4 items-start reveal reveal-delay-1">
+          <div class="feature-icon">
+            <!-- Shipping icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-cream font-display font-bold text-base mb-1">Free Worldwide Shipping</h3>
+            <p class="text-muted text-sm leading-relaxed">Complimentary delivery on all orders over $150.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="flex gap-4 items-start reveal reveal-delay-2">
+          <div class="feature-icon">
+            <!-- Shield icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-cream font-display font-bold text-base mb-1">Authenticity Guarantee</h3>
+            <p class="text-muted text-sm leading-relaxed">Every item verified and certified by our experts.</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="flex gap-4 items-start reveal reveal-delay-3">
+          <div class="feature-icon">
+            <!-- Return icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-cream font-display font-bold text-base mb-1">30-Day Returns</h3>
+            <p class="text-muted text-sm leading-relaxed">Hassle-free returns within 30 days of delivery.</p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="flex gap-4 items-start reveal reveal-delay-4">
+          <div class="feature-icon">
+            <!-- Headset / support icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-cream font-display font-bold text-base mb-1">White-Glove Support</h3>
+            <p class="text-muted text-sm leading-relaxed">Personal shopping concierge, seven days a week.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       NEWSLETTER SECTION
+  =================================================== -->
+  <section id="newsletter" class="py-24" aria-labelledby="newsletter-heading">
+    <div class="max-w-2xl mx-auto px-5 sm:px-8 text-center">
+      <p class="section-eyebrow mb-4 reveal">The Inner Circle</p>
+      <h2 id="newsletter-heading" class="section-title text-4xl sm:text-5xl mb-4 reveal reveal-delay-1">
+        Join the <span style="font-style:italic;color:var(--gold)">Aurum</span> Journal
+      </h2>
+      <div class="gold-divider mt-4 mb-8 reveal reveal-delay-1"></div>
+      <p class="text-muted text-sm leading-relaxed mb-10 reveal reveal-delay-2">
+        Early access to new arrivals, members-only offers, and stories
+        from the makers behind our most cherished pieces.
+      </p>
+
+      <!-- Email signup form -->
+      <div class="flex flex-col sm:flex-row gap-3 reveal reveal-delay-3" role="form" aria-label="Newsletter signup">
+        <label for="email-input" class="sr-only">Your email address</label>
+        <input
+          id="email-input"
+          type="email"
+          placeholder="Your email address"
+          class="newsletter-input"
+          aria-required="true"
+        />
+        <button
+          type="button"
+          class="btn-primary whitespace-nowrap"
+          onclick="handleSubscribe()"
+          style="justify-content:center;"
+        >
+          Subscribe
+        </button>
+      </div>
+      <p class="text-xs mt-4 reveal reveal-delay-4" style="color:#3d3830;letter-spacing:0.06em;">
+        No spam. Unsubscribe at any time. We respect your privacy.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       FOOTER
+  =================================================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+
+      <!-- Top row -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/5">
+
+        <!-- Brand column -->
+        <div class="md:col-span-1">
+          <p class="logo mb-4">AURUM</p>
+          <p class="text-sm leading-relaxed" style="color:#4a4540;max-width:22ch;">
+            Objects of lasting quality, carefully selected for those who value the exceptional.
+          </p>
+          <!-- Social icons -->
+          <div class="flex gap-3 mt-6" aria-label="Social media links">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter / X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Pinterest">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.26-5.33 1.26-5.33s-.32-.64-.32-1.59c0-1.49.87-2.6 1.94-2.6.92 0 1.36.69 1.36 1.52 0 .92-.59 2.31-.9 3.59-.25 1.07.53 1.95 1.59 1.95 1.9 0 3.18-2.4 3.18-5.24 0-2.16-1.47-3.77-4.12-3.77-3 0-4.89 2.24-4.89 4.74 0 .86.25 1.46.64 1.93.18.22.21.3.14.55-.05.18-.15.61-.2.78-.07.25-.27.34-.5.24-1.4-.57-2.05-2.11-2.05-3.84 0-2.85 2.4-6.26 7.18-6.26 3.84 0 6.39 2.78 6.39 5.77 0 3.94-2.19 6.88-5.42 6.88-1.08 0-2.1-.59-2.44-1.25l-.67 2.57c-.24.9-.88 2.03-1.31 2.72.99.3 2.04.46 3.13.46 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation columns -->
+        <div>
+          <h4 class="text-xs font-medium tracking-widest uppercase mb-5" style="color:#6b6560;">Shop</h4>
+          <ul class="space-y-3 list-none">
+            <li><a href="#" class="footer-link">New Arrivals</a></li>
+            <li><a href="#" class="footer-link">Timepieces</a></li>
+            <li><a href="#" class="footer-link">Accessories</a></li>
+            <li><a href="#" class="footer-link">Fragrance</a></li>
+            <li><a href="#" class="footer-link">Home Objects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-medium tracking-widest uppercase mb-5" style="color:#6b6560;">Company</h4>
+          <ul class="space-y-3 list-none">
+            <li><a href="#" class="footer-link">Our Story</a></li>
+            <li><a href="#" class="footer-link">Curation Process</a></li>
+            <li><a href="#" class="footer-link">Press</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-medium tracking-widest uppercase mb-5" style="color:#6b6560;">Support</h4>
+          <ul class="space-y-3 list-none">
+            <li><a href="#" class="footer-link">Shipping & Returns</a></li>
+            <li><a href="#" class="footer-link">Order Tracking</a></li>
+            <li><a href="#" class="footer-link">FAQ</a></li>
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom row -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8">
+        <p class="text-xs" style="color:#2e2924;letter-spacing:0.08em;">
+          © 2025 AURUM. All rights reserved.
+        </p>
+        <!-- Payment icons placeholder -->
+        <div class="flex items-center gap-3" aria-label="Accepted payment methods">
+          <span class="text-xs" style="color:#2e2924;letter-spacing:0.08em;">We accept</span>
+          <span class="px-2 py-1 border border-white/5 rounded text-xs" style="color:#3d3830;">VISA</span>
+          <span class="px-2 py-1 border border-white/5 rounded text-xs" style="color:#3d3830;">MC</span>
+          <span class="px-2 py-1 border border-white/5 rounded text-xs" style="color:#3d3830;">AMEX</span>
+          <span class="px-2 py-1 border border-white/5 rounded text-xs" style="color:#3d3830;">PayPal</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT — Navbar scroll, mobile menu,
+                    ticker duplication, scroll reveal
+  =================================================== -->
+  <script>
+    /* ─── 1. NAVBAR: add 'scrolled' class on scroll ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ─── 2. MOBILE HAMBURGER MENU TOGGLE ─── */
+    const hamburger    = document.getElementById('hamburger');
+    const mobileMenu   = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    /* Close mobile menu when a link is clicked */
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ─── 3. MARQUEE TICKER: duplicate children for seamless loop ─── */
+    const tickerTrack = document.querySelector('.ticker-track');
+    const tpl         = document.getElementById('ticker-tpl');
+
+    /* Stamp template content once to fill inner HTML */
+    tickerTrack.innerHTML = tpl.innerHTML + tpl.innerHTML; // duplicate for loop
+
+    /* ─── 4. SCROLL-REVEAL using IntersectionObserver ─── */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target); // animate once only
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ─── 5. NEWSLETTER SUBSCRIBE button handler ─── */
+    function handleSubscribe() {
+      const input = document.getElementById('email-input');
+      const val   = input.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!val || !emailRegex.test(val)) {
+        input.style.borderColor = '#c94c4c';
+        input.focus();
+        return;
+      }
+      input.style.borderColor = 'rgba(201,168,76,0.5)';
+      input.value = '';
+      input.placeholder = 'Welcome to the Inner Circle ✦';
+    }
+  </script>
+
+</body>
+</html>
